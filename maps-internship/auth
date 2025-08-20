@@ -1,0 +1,53 @@
+// Your Firebase config snippet (replace with your own values)
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+  // ... other config values
+};
+
+// Initialize Firebase
+firebase.initializeApp(firebaseConfig);
+
+// Get Firebase Auth reference
+const auth = firebase.auth();
+
+// Sign in with Google
+function signInWithGoogle() {
+  const provider = new firebase.auth.GoogleAuthProvider();
+  auth.signInWithPopup(provider)
+    .then(result => {
+      console.log("User signed in:", result.user);
+      updateUI(result.user);
+    })
+    .catch(error => {
+      console.error("Sign in error:", error);
+    });
+}
+
+// Sign out
+function signOut() {
+  auth.signOut().then(() => {
+    updateUI(null);
+  });
+}
+
+// Update UI after login/logout
+function updateUI(user) {
+  const loginBtn = document.getElementById("login-btn");
+  const userInfo = document.getElementById("user-info");
+
+  if (user) {
+    loginBtn.style.display = "none";
+    userInfo.textContent = `Hello, ${user.displayName || user.email}`;
+    userInfo.style.display = "block";
+  } else {
+    loginBtn.style.display = "inline-block";
+    userInfo.style.display = "none";
+    userInfo.textContent = "";
+  }
+}
+
+// Set UI on page load based on auth state
+auth.onAuthStateChanged(user => {
+  updateUI(user);
+});

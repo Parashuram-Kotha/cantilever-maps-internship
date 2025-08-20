@@ -1,0 +1,47 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const activitiesList = document.getElementById('activities-list');
+  const addBtn = document.getElementById('add-btn');
+  const activityInput = document.getElementById('activity-input');
+
+  function updateUI(user) {
+    const loginBtn = document.getElementById("login-btn");
+    const logoutBtn = document.getElementById("logout-btn");
+    const userInfo = document.getElementById("user-info");
+
+    if (user) {
+      loginBtn.style.display = "none";
+      logoutBtn.style.display = "inline-block";
+      userInfo.textContent = `Hello, ${user.displayName || user.email}`;
+      userInfo.style.display = "inline-block";
+    } else {
+      loginBtn.style.display = "inline-block";
+      logoutBtn.style.display = "none";
+      userInfo.style.display = "none";
+      userInfo.textContent = "";
+    }
+  }
+
+  addBtn.addEventListener('click', () => {
+    const activityText = activityInput.value.trim();
+    if (!activityText) return;
+
+    const li = document.createElement('li');
+    li.className = 'border p-2 rounded flex justify-between items-center';
+    li.textContent = activityText;
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'delete-btn text-red-500 font-bold ml-2';
+    deleteBtn.textContent = 'X';
+
+    deleteBtn.addEventListener('click', () => {
+      activitiesList.removeChild(li);
+    });
+
+    li.appendChild(deleteBtn);
+    activitiesList.appendChild(li);
+
+    activityInput.value = '';
+  });
+
+  // You can call updateUI(user) here or elsewhere when needed
+});

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traveler Connect</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Mapbox CSS -->
+  <link href="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.css" rel="stylesheet" />
+</head>
+<body class="bg-gray-100">
+
+  <!-- Header -->
+ <header class="bg-white shadow p-4 flex justify-between items-center">
+  <h1 class="text-xl font-bold text-blue-600">Traveler Connect</h1>
+  <div>
+    <button id="login-btn" class="bg-blue-600 text-white px-4 py-2 rounded" onclick="signInWithGoogle()">
+      Login with Google
+    </button>
+    <span id="user-info" style="display:none; margin-left:10px;"></span>
+    <button id="logout-btn" class="bg-red-600 text-white px-4 py-2 rounded ml-2" style="display:none;" onclick="signOut()">
+      Logout
+    </button>
+  </div>
+</header>
+
+
+  <!-- Main Content -->
+  <main class="p-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+
+    <!-- Map Section -->
+    <section class="col-span-2 bg-white shadow rounded p-2">
+      <h2 class="font-bold mb-2">Map View</h2>
+      <div
+        id="map"
+        class="w-full h-96 bg-gray-300 flex items-center justify-center text-gray-500"
+      >
+        Map Placeholder
+      </div>
+    </section>
+
+    <!-- Activity Section -->
+    <section class="bg-white shadow rounded p-4">
+      <h2 class="font-bold mb-2">Activities</h2>
+
+      <!-- Add Activity Form -->
+      <div class="flex mb-4">
+        <input
+          id="activity-input"
+          type="text"
+          placeholder="Enter new activity"
+          class="border p-2 flex-grow rounded-l"
+        />
+        <button id="add-btn" class="bg-green-500 text-white px-4 py-2 rounded-r">Add</button>
+      </div>
+
+      <ul id="activities-list" class="space-y-2">
+        <!-- Start empty, activities added dynamically -->
+      </ul>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white shadow p-4 text-center text-gray-500">
+    © 2025 Traveler Connect
+  </footer>
+
+  <!-- Mapbox JS -->
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const activitiesList = document.getElementById('activities-list');
+      const addBtn = document.getElementById('add-btn');
+      const activityInput = document.getElementById('activity-input');
+
+      addBtn.addEventListener('click', () => {
+        const activityText = activityInput.value.trim();
+        if (!activityText) return;
+
+        // Create new list item
+        const li = document.createElement('li');
+        li.className = 'border p-2 rounded flex justify-between items-center';
+        li.textContent = activityText;
+
+        // Create delete button
+        const deleteBtn = document.createElement('button');
+        deleteBtn.className = 'delete-btn text-red-500 font-bold ml-2';
+        deleteBtn.textContent = 'X';
+
+        deleteBtn.addEventListener('click', () => {
+          activitiesList.removeChild(li);
+        });
+
+        li.appendChild(deleteBtn);
+        activitiesList.appendChild(li);
+
+        activityInput.value = '';
+      });
+    });
+  </script>
+
+  <!-- Firebase App (core) SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+
+<!-- Firebase Auth SDK -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+
+</body>
+</html>
